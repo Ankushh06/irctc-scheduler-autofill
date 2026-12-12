@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRCTC Smart Scheduler &amp; Autofill — Settings</title>
+  <link rel="stylesheet" href="ui.css" />
+</head>
+<body class="options-body">
+  <div class="container">
+    <div class="header-bar">
+      <div>
+        <h1 class="header-title">IRCTC Smart Scheduler &amp; Autofill</h1>
+        <p class="header-subtitle">Configure your exact launch time, login, train journey, passengers, and payment selections</p>
+      </div>
+      <span id="optionsStatusPill" class="pill">Idle</span>
+    </div>
+
+    <div class="notice notice-info">
+      <strong>How Scheduling &amp; Payment Work:</strong>
+      This extension opens IRCTC at your exact scheduled time, automatically signs in with your saved credentials, searches your train, fills passenger details &amp; preferences, continues past Review Journey, selects your payment method, and clicks <strong>Pay &amp; Book</strong>. Complete your bank OTP / UPI PIN authorization on the payment gateway. Keep Chrome open for scheduled runs.
+    </div>
+
+    <div id="validationNotice" class="notice notice-warn hidden"></div>
+    <div id="saveBanner" class="notice notice-success hidden">Settings saved locally in Chrome storage.</div>
+
+    <!-- 1. Schedule -->
+    <section class="card">
+      <h2 class="card-title">1. Scheduled Launch (Exact Second Precision)</h2>
+      <div class="preset-grid">
+        <button type="button" class="preset-btn" data-preset="general">
+          <span>General Booking (Opens 8:00 AM IST)</span>
+          <span class="preset-sub">Launch at 07:59:57 (3s early)</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="tatkal_ac">
+          <span>Tatkal AC — 1A/2A/3A/3E/CC/EC (Opens 10:00 AM IST)</span>
+          <span class="preset-sub">Launch at 09:59:57 (3s early)</span>
+        </button>
+        <button type="button" class="preset-btn" data-preset="tatkal_sleeper">
+          <span>Tatkal Sleeper / 2S (Opens 11:00 AM IST)</span>
+          <span class="preset-sub">Launch at 10:59:57 (3s early)</span>
+        </button>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="optSchedTime">Launch Time (HH:MM:SS — launches next occurrence)</label>
+          <input id="optSchedTime" type="time" step="1" />
+        </div>
+        <div class="field">
+          <label>Countdown</label>
+          <div class="input-row">
+            <div class="countdown-box" style="margin-bottom:0; height: 35px; flex:1;">
+              <span id="optCountdown" class="countdown-timer">--</span>
+            </div>
+            <button id="optClearScheduleBtn" class="btn-secondary btn-sm" type="button">Clear</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Login -->
+    <section class="card">
+      <h2 class="card-title">2. IRCTC Login Credentials</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="optUserId">IRCTC User ID</label>
+          <input id="optUserId" type="text" autocomplete="off" placeholder="Enter your IRCTC username" />
+        </div>
+        <div class="field">
+          <label for="optPassword">IRCTC Password</label>
+          <div class="input-row">
+            <input id="optPassword" type="password" autocomplete="off" placeholder="Enter your IRCTC password" />
+            <button id="togglePassVisBtn" class="btn-secondary btn-sm" type="button">Show</button>
+          </div>
+          <span class="hint">Stored locally in your Chrome browser profile (`chrome.storage.local`). Never sent to any external server.</span>
+        </div>
+      </div>
+      <label class="checkbox-row">
+        <input id="optAutoOpenLogin" type="checkbox" />
+        <span>Automatically open the Login popup and sign in when IRCTC loads</span>
+      </label>
+      <label class="checkbox-row">
+        <input id="optReuseOpenTab" type="checkbox" />
+        <span>Use already-open IRCTC tab if found (skips login when already signed in)</span>
+      </label>
+    </section>
+
+    <!-- 3. Journey & Train -->
+    <section class="card">
+      <h2 class="card-title">3. Journey &amp; Train Details</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label for="optFrom">From Station (All 8,968 Stations)</label>
+          <div class="station-combo">
+            <div class="station-input-wrap">
+              <input id="optFrom" type="text" autocomplete="off" placeholder="Search name or code (e.g. CDG)" />
+              <button type="button" id="optFromToggleBtn" class="station-chevron-btn" title="Show stations">▾</button>
+            </div>
+            <div id="optFromDropdown" class="station-dropdown hidden"></div>
+          </div>
+          <span class="hint">Click ▾ or type any station name / code</span>
+        </div>
+        <div class="field">
+          <label for="optTo">To Station (All 8,968 Stations)</label>
+          <div class="station-combo">
+            <div class="station-input-wrap">
+              <input id="optTo" type="text" autocomplete="off" placeholder="Search name or code (e.g. LKO)" />
+              <button type="button" id="optToToggleBtn" class="station-chevron-btn" title="Show stations">▾</button>
+            </div>
+            <div id="optToDropdown" class="station-dropdown hidden"></div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="optJourneyDate">Journey Date</label>
+          <input id="optJourneyDate" type="date" />
+        </div>
+      </div>
+
+      <div id="sameStationWarning" class="notice notice-warn hidden" style="margin-top: 10px; margin-bottom: 0;">
+        <strong>Warning:</strong> From Station and To Station are the same. Please choose two different stations.
+      </div>
+
+      <div class="grid-3" style="margin-top: 10px;">
+        <div class="field">
+          <label for="optQuota">Quota</label>
+          <select id="optQuota">
+            <option value="GENERAL">GENERAL</option>
+            <option value="TATKAL">TATKAL</option>
+            <option value="PREMIUM TATKAL">PREMIUM TATKAL</option>
+            <option value="LADIES">LADIES</option>
+            <option value="LOWER BERTH/SR.CITIZEN">LOWER BERTH/SR.CITIZEN</option>
+            <option value="PERSON WITH DISABILITY">PERSON WITH DISABILITY (DIVYAANG)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="optClass">Preferred Class</label>
+          <select id="optClass">
+            <option value="SL">Sleeper (SL)</option>
+            <option value="3A">AC 3 Tier (3A)</option>
+            <option value="3E">AC 3 Economy (3E)</option>
+            <option value="2A">AC 2 Tier (2A)</option>
+            <option value="1A">AC First Class (1A)</option>
+            <option value="CC">AC Chair Car (CC)</option>
+            <option value="EC">Exec. Chair Car (EC)</option>
+            <option value="2S">Second Sitting (2S)</option>
+            <option value="EA">Anubhuti Class (EA)</option>
+            <option value="ALL">All Classes (Search only)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="optTrainNumber">Target Train Number or Name</label>
+          <input id="optTrainNumber" type="text" placeholder="e.g. 12302 or RAJDHANI" />
+          <span class="hint">Leave blank to pick the first train in results</span>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-top: 10px;">
+        <label class="checkbox-row">
+          <input id="optAutoSearch" type="checkbox" />
+          <span>Auto-click Search Trains</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="optAutoSelectBook" type="checkbox" />
+          <span>Auto-select Class &amp; click Book Now</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="optAutoConfirmDialogs" type="checkbox" />
+          <span>Auto-confirm info/station popups</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 4. Passengers -->
+    <section class="card">
+      <div class="card-title">
+        <span>4. Passengers (1 to 6)</span>
+        <button id="addPassengerBtn" class="btn-secondary btn-sm" type="button">+ Add Passenger</button>
+      </div>
+      <div id="passengersContainer"></div>
+    </section>
+
+    <!-- 5. Contact & Preferences -->
+    <section class="card">
+      <h2 class="card-title">5. Contact &amp; Booking Preferences</h2>
+      <div class="grid-3">
+        <div class="field">
+          <label for="optMobile">Mobile Number Override (Optional)</label>
+          <input id="optMobile" type="tel" maxlength="10" placeholder="Leave blank to keep IRCTC default" />
+        </div>
+        <div class="field">
+          <label for="optCoachId">Preferred Coach ID (Optional)</label>
+          <input id="optCoachId" type="text" maxlength="6" placeholder="e.g. B2 or S4" />
+        </div>
+        <div class="field">
+          <label for="optInsurance">Travel Insurance</label>
+          <select id="optInsurance">
+            <option value="yes">Yes, opt for Travel Insurance</option>
+            <option value="no">No, do not opt for Travel Insurance</option>
+            <option value="default">Leave IRCTC default</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-3" style="margin-top: 10px;">
+        <label class="checkbox-row">
+          <input id="optAutoUpgrade" type="checkbox" />
+          <span>Consider for Auto Upgradation</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="optConfirmOnly" type="checkbox" />
+          <span>Book only if confirm berths allotted</span>
+        </label>
+        <label class="checkbox-row">
+          <input id="optAutoContinuePassenger" type="checkbox" />
+          <span>Auto-click Continue on Passenger page</span>
+        </label>
+      </div>
+      <div class="grid-3" style="margin-top: 10px;">
+        <div class="field">
+          <label for="optStepDelayMs">Extra Step Delay (ms)</label>
+          <input id="optStepDelayMs" type="number" min="0" max="1000" step="10" placeholder="0 (Max Turbo Speed)" />
+          <span class="hint">Keep 0 for fastest reactive MutationObserver execution</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Payment -->
+    <section class="card">
+      <h2 class="card-title">6. Payment Method &amp; Auto-Click Pay</h2>
+      <div class="grid-2">
+        <div class="field">
+          <label for="optPaymentMode">Payment Mode (on Passenger Page)</label>
+          <select id="optPaymentMode">
+            <option value="bhim_upi">Pay through BHIM/UPI (₹10 + GST)</option>
+            <option value="cards_nb_wallets">Credit &amp; Debit Cards / Net Banking / Wallets / Bharat QR</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="optGatewayCategory">Payment Category (on Payment Options Page)</label>
+          <input id="optGatewayCategory" type="text" list="gatewayCategories" placeholder="e.g. Multiple Payment Service" />
+          <datalist id="gatewayCategories">
+            <option value="Multiple Payment Service"></option>
+            <option value="BHIM/ UPI/ USSD"></option>
+            <option value="IRCTC iPay (Credit Card/Debit Card/UPI)"></option>
+            <option value="Net Banking"></option>
+            <option value="Wallets"></option>
+            <option value="Payment Gateway / Credit Card / Debit Card"></option>
+          </datalist>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top: 10px;">
+        <div class="field">
+          <label for="optGatewayProvider">Payment Provider / Sub-option Text</label>
+          <input id="optGatewayProvider" type="text" list="gatewayProviders" placeholder="e.g. PhonePe" />
+          <datalist id="gatewayProviders">
+            <option value="PhonePe"></option>
+            <option value="Paytm"></option>
+            <option value="IRCTC iPay Now"></option>
+            <option value="Pay using BHIM"></option>
+            <option value="Razorpay"></option>
+            <option value="SBI"></option>
+          </datalist>
+        </div>
+        <div class="field">
+          <label for="optUpiId">UPI ID / VPA (Optional)</label>
+          <input id="optUpiId" type="text" placeholder="e.g. name@okicici (filled if field shown on IRCTC)" />
+        </div>
+      </div>
+
+      <label class="checkbox-row" style="margin-top: 12px;">
+        <input id="optAutoClickPay" type="checkbox" />
+        <span>Automatically select payment method and click <strong>Pay &amp; Book</strong></span>
+      </label>
+    </section>
+
+    <!-- 7. Backup -->
+    <section class="card">
+      <h2 class="card-title">7. Profile Backup (Import / Export)</h2>
+      <div class="btn-row" style="margin-top:0;">
+        <button id="exportJsonBtn" class="btn-secondary" type="button">Export Settings (without Password)</button>
+        <button id="importJsonBtn" class="btn-secondary" type="button">Import Settings JSON</button>
+        <button id="resetDefaultsBtn" class="btn-secondary" type="button">Reset to Defaults</button>
+        <input id="importFileInput" type="file" accept=".json,application/json" class="hidden" />
+      </div>
+    </section>
+  </div>
+
+  <div class="sticky-footer">
+    <div class="sticky-footer-inner">
+      <span id="footerStatusText" class="hint" style="margin:0;">Changes are saved to local Chrome storage.</span>
+      <div class="btn-row" style="margin:0;">
+        <button id="saveSettingsBtn" class="btn-primary" type="button">Save Settings</button>
+        <button id="saveAndRunBtn" class="btn-secondary" type="button">Save &amp; Launch IRCTC Now</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="stations.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

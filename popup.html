@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRCTC Smart Scheduler</title>
+  <link rel="stylesheet" href="ui.css" />
+</head>
+<body class="popup-body">
+  <div class="header-bar">
+    <div>
+      <h1 class="header-title">IRCTC Scheduler</h1>
+      <p class="header-subtitle">Scheduled opener &amp; form autofill</p>
+    </div>
+    <span id="statusPill" class="pill">Idle</span>
+  </div>
+
+  <div id="activeRunCard" class="card hidden">
+    <div class="card-title">
+      <span>Active Run</span>
+      <span id="runStageText" class="hint"></span>
+    </div>
+    <p id="runMessageText" style="margin: 0 0 8px;"></p>
+    <div class="btn-row" style="margin-top: 6px;">
+      <button id="togglePauseBtn" class="btn-secondary btn-sm" type="button">Pause</button>
+      <button id="stopRunBtn" class="btn-danger btn-sm" type="button">Stop Automation</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>Exact Launch Time</span>
+      <span id="scheduleBadgeText" class="hint">Turbo · HH:MM:SS</span>
+    </div>
+
+    <div class="countdown-box">
+      <span id="scheduleTargetText" class="hint" style="margin:0;">Not scheduled</span>
+      <span id="countdownText" class="countdown-timer">--</span>
+    </div>
+
+    <div class="preset-grid">
+      <button type="button" class="preset-btn" data-preset="general" title="General ARP opens 8:00 AM IST">
+        <span>General</span>
+        <span class="preset-sub">07:59:57</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="tatkal_ac" title="Tatkal AC (1A/2A/3A/3E/CC/EC) opens 10:00 AM IST">
+        <span>Tatkal AC</span>
+        <span class="preset-sub">09:59:57</span>
+      </button>
+      <button type="button" class="preset-btn" data-preset="tatkal_sleeper" title="Tatkal Sleeper/2S opens 11:00 AM IST">
+        <span>Tatkal SL</span>
+        <span class="preset-sub">10:59:57</span>
+      </button>
+    </div>
+
+    <div class="field">
+      <label for="schedTime">Time (HH:MM:SS — launches next occurrence)</label>
+      <input id="schedTime" type="time" step="1" />
+    </div>
+
+    <div class="btn-row">
+      <button id="armScheduleBtn" class="btn-primary" style="flex:1;" type="button">Arm Schedule</button>
+      <button id="cancelScheduleBtn" class="btn-secondary" type="button">Cancel</button>
+    </div>
+    <div id="scheduleFeedback" class="hint" style="margin-top: 6px;"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>Saved Booking Profile</span>
+      <button id="openOptionsBtn" class="btn-secondary btn-sm" type="button">Edit All Details</button>
+    </div>
+    <div class="summary-list">
+      <div class="summary-item">
+        <span class="summary-label">IRCTC User ID</span>
+        <span id="sumUser" class="summary-value">-</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Route &amp; Date</span>
+        <span id="sumRoute" class="summary-value">-</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Train · Class · Quota</span>
+        <span id="sumTrain" class="summary-value">-</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Passengers</span>
+        <span id="sumPassengers" class="summary-value">-</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Payment</span>
+        <span id="sumPayment" class="summary-value">-</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="warningsBox" class="notice notice-warn hidden"></div>
+
+  <div class="btn-row">
+    <button id="runNowBtn" class="btn-primary btn-full" type="button">Open IRCTC &amp; Run Now</button>
+    <button id="runCurrentTabBtn" class="btn-secondary btn-full hidden" type="button">Run on Current IRCTC Tab</button>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+#irctc-assistant-hud {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.45);
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.4;
+  z-index: 2147483647;
+  overflow: hidden;
+}
+
+#irctc-assistant-hud.minimized .irctc-hud-body {
+  display: none;
+}
+
+.irctc-hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #1e293b;
+  border-bottom: 1px solid #334155;
+}
+
+.irctc-hud-title {
+  font-weight: 700;
+  font-size: 13px;
+  color: #f8fafc;
+}
+
+.irctc-hud-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: #1d4ed8;
+  color: #eff6ff;
+}
+
+.irctc-hud-badge.paused {
+  background: #d97706;
+  color: #fffbeb;
+}
+
+.irctc-hud-badge.done {
+  background: #16a34a;
+  color: #f0fdf4;
+}
+
+.irctc-hud-badge.stopped {
+  background: #dc2626;
+  color: #fef2f2;
+}
+
+.irctc-hud-body {
+  padding: 10px 12px;
+}
+
+.irctc-hud-stage {
+  font-size: 11px;
+  font-weight: 700;
+  color: #38bdf8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.irctc-hud-message {
+  font-size: 12.5px;
+  color: #f1f5f9;
+  margin-bottom: 8px;
+}
+
+.irctc-hud-message.attention {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fde68a;
+  padding: 7px 9px;
+  border-radius: 7px;
+}
+
+.irctc-hud-logs {
+  max-height: 92px;
+  overflow-y: auto;
+  background: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 7px;
+  padding: 6px 8px;
+  margin-bottom: 9px;
+  font-size: 11px;
+  color: #cbd5e1;
+}
+
+.irctc-hud-log-line {
+  margin-bottom: 2px;
+  word-break: break-word;
+}
+
+.irctc-hud-controls {
+  display: flex;
+  gap: 6px;
+}
+
+.irctc-hud-btn {
+  flex: 1;
+  border: 1px solid #475569;
+  background: #1e293b;
+  color: #f8fafc;
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.irctc-hud-btn:hover {
+  background: #334155;
+}
+
+.irctc-hud-btn.danger {
+  background: #991b1b;
+  border-color: #dc2626;
+}
+
+.irctc-hud-btn.danger:hover {
+  background: #b91c1c;
+}
+
+.irctc-hud-icon-btn {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.irctc-hud-icon-btn:hover {
+  color: #ffffff;
+}

@@ -1,0 +1,18 @@
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local exports, secrets, and packaged artifacts
+.env
+*.log
+*.pem
+*.crx
+*.zip
+irctc-scheduler-profile*.json
